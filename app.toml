@@ -1,0 +1,31 @@
+account = "wiki"
+
+[service]
+source = "rust/wiki"
+
+[query]
+source = "rust/r-wiki"
+
+[plugin]
+source = "rust/wiki-client-plugin"
+
+[pages]
+source = "site"
+single-page = false
+
+[pages.policy]
+script-src = "'self' 'wasm-unsafe-eval'"
+worker-src = "'self'"
+style-src = "'self'"
+img-src = "'self' data: blob:"
+connect-src = "'self' blob: data:"
+frame-src = "supervisor.{{root}}"
+frame-ancestors = "'self' home.{{root}}"
+base-uri = "'none'"
+form-action = "'self'"
+object-src = "'none'"
+manifest-src = "'self'"
+
+[dependencies]
+"civility" = "Check article text and discussions with personal filters and prepare reports."
+"veil" = "Check image attachments on this device before uploading and when displaying them."

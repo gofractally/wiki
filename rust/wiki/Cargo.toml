@@ -1,0 +1,21 @@
+[package]
+name = "wiki"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+psio = "*"
+psibase = "*"
+psibase_service = "*"
+psibase_macros = "*"
+async_graphql = "*"
+event_wire = "*"
+psibase_user_workspace_hack = "*"
+flate2 = "*"
+wiki-command = { path = "../wiki-command" }
+sha2 = "*"

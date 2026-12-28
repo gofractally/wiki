@@ -1,0 +1,98 @@
+dialog.civility-post {
+    --cp-bg: #ffffff;
+    --cp-ink: #162533;
+    --cp-muted: #435765;
+    --cp-soft: #eff5f6;
+    --cp-accent: #065f5c;
+    --cp-on-accent: #fff;
+    --cp-line: #acbac2;
+    --cp-ring: #1269ce;
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(28.5rem, calc(100% - 1.5rem));
+    max-width: none;
+    max-height: calc(100% - 1.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(1.125rem, 5vw, 1.65rem);
+    border: 1px solid var(--cp-line);
+    border-radius: 1.15rem;
+    background: var(--cp-bg);
+    color: var(--cp-ink);
+    box-shadow: 0 1.6rem 5rem #071d343d;
+    font: 400 1rem/1.5 system-ui, sans-serif;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+dialog.civility-post::backdrop { background: rgb(10 20 36 / .56); }
+dialog.civility-post .cp-label {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--cp-accent);
+    font-size: .9rem;
+    font-weight: 700;
+}
+dialog.civility-post h2 {
+    margin: .65rem 0;
+    font: 700 1.5rem/1.2 system-ui, sans-serif;
+    letter-spacing: -.025em;
+    color: inherit;
+}
+dialog.civility-post p { margin: 0; color: inherit; font: inherit; }
+dialog.civility-post p + p { margin-top: .75rem; font-weight: 550; }
+dialog.civility-post .cp-details {
+    margin: 1rem 0 1.25rem;
+    border-radius: .7rem;
+    background: var(--cp-soft);
+    padding: .75rem .9rem;
+    color: var(--cp-muted);
+    font-size: .87rem;
+}
+dialog.civility-post a {
+    color: var(--cp-accent);
+    display: inline-block;
+    margin-top: .4rem;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    font-weight: 600;
+}
+dialog.civility-post .cp-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+dialog.civility-post button {
+    appearance: none;
+    flex: 1 1 9.5rem;
+    min-height: 2.875rem;
+    border: 1px solid var(--cp-line);
+    background: var(--cp-bg);
+    color: var(--cp-ink);
+    border-radius: .65rem;
+    font: 600 .96rem/1.3 system-ui, sans-serif;
+    padding: .65rem .8rem;
+    cursor: pointer;
+}
+dialog.civility-post button:first-child {
+    border-color: var(--cp-accent);
+    background: var(--cp-accent);
+    color: var(--cp-on-accent);
+}
+dialog.civility-post button:hover { filter: brightness(.93); }
+dialog.civility-post :focus-visible { outline: 3px solid var(--cp-ring); outline-offset: 3px; }
+@media (prefers-color-scheme: dark) {
+    dialog.civility-post {
+        --cp-bg: #17232e;
+        --cp-ink: #f3f8fa;
+        --cp-muted: #cad8df;
+        --cp-soft: #233442;
+        --cp-accent: #82e4d3;
+        --cp-on-accent: #073b36;
+        --cp-line: #536c7c;
+        --cp-ring: #91caff;
+    }
+}
+@media (max-height: 600px) {
+    dialog.civility-post { font-size: .95rem; line-height: 1.4; }
+    dialog.civility-post h2 { margin: .5rem 0; font-size: 1.35rem; }
+    dialog.civility-post .cp-details { margin: .8rem 0 1rem; }
+}

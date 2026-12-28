@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script defer src="/common/veil.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="psibase-plugins" content="host-only" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Wiki</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="writing.css" />
+    <script src="/common/preferences.js"></script>
+    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="/common/civility.css" />
+    <script defer src="/common/civility.js"></script>
+    <link rel="stylesheet" href="/civility-post.css" />
+    <script defer src="/civility-post.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <aside id="sidebar" aria-label="Workspace"></aside>
+    <button id="shade" data-do="sidebar" aria-label="Dismiss navigation" tabindex="-1"></button>
+    <div id="desk">
+      <header id="top"></header>
+      <div id="banner" role="status"></div>
+      <main id="content" tabindex="-1">
+    <div class="loading">Opening Wiki…</div>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

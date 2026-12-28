@@ -1,0 +1,107 @@
+{
+  "commonIndexed": {
+    "batches": 342,
+    "bodyRowsRead": 4096,
+    "elapsedUs": 51096,
+    "hits": 4096,
+    "lookups": 12674,
+    "valuesReadBytes": 3059762
+  },
+  "concurrentEditors": {
+    "allEditsPresentOnce": true,
+    "committedAfterReview": 7,
+    "committedFirstTry": 1,
+    "conflicts": 7,
+    "contestedElapsedUs": 575,
+    "finalRevision": 9,
+    "retryElapsedUs": 318,
+    "threads": 8
+  },
+  "corpus": {
+    "elapsedMs": 309,
+    "encodedSaveArgsBytes": 2356179,
+    "markdownBytes": 6063966,
+    "pages": 4096,
+    "state": {
+      "keyAndValueBytes": 4377087,
+      "pageAndHistoryMetadataBytes": 456545,
+      "revisionKeyAndValueBytes": 2041894,
+      "rows": 37580,
+      "searchKeyAndValueBytes": 991594
+    }
+  },
+  "fixtures": {
+    "firstBodyBytes": 150,
+    "markdownBytes": 5440,
+    "oneByteChange": {
+      "newPsszArgsBytes": 87,
+      "oldJsonBytes": 5702,
+      "oldPsszArgsBytes": 5710,
+      "storedBodyBytes": 6
+    },
+    "png": {
+      "distinctImageRows": 1,
+      "fileBytes": 8386,
+      "newPsszArgsBytes": 8472,
+      "oldPsszArgsBytes": 11326,
+      "pageReferences": 2
+    },
+    "secondIdenticalBodyBytes": 9
+  },
+  "maxSizePages": {
+    "bodyBytes": 49152,
+    "oneByteChange": {
+      "maxArgsBytes": 68,
+      "maxSearchRowsChanged": 4,
+      "medianUs": 605,
+      "minArgsBytes": 68,
+      "p95Us": 684,
+      "samples": 32
+    },
+    "replacement": {
+      "maxArgsBytes": 31179,
+      "maxSearchRowsChanged": 74,
+      "medianUs": 1195,
+      "minArgsBytes": 30936,
+      "p95Us": 1437,
+      "samples": 32
+    },
+    "state": {
+      "keyAndValueBytes": 1008323,
+      "pageAndHistoryMetadataBytes": 6843,
+      "revisionKeyAndValueBytes": 992537,
+      "rows": 314,
+      "searchKeyAndValueBytes": 2414
+    }
+  },
+  "oneByteEdits": {
+    "edits": 128,
+    "elapsedMs": 5,
+    "growthKeyAndValueBytes": 32418,
+    "historyMetadataGrowthBytes": 13972,
+    "indexGrowthKeyAndValueBytes": 96,
+    "indexWrites": 524,
+    "markdownBytesAcrossEdits": 193664,
+    "priorJsonArgsBytes": 215444,
+    "revisionPayloadBytes": 8328,
+    "typedSpliceArgsBytes": 8960
+  },
+  "rareIndexed": {
+    "batches": 2,
+    "bodyRowsRead": 1,
+    "elapsedUs": 50,
+    "hits": 1,
+    "lookups": 143,
+    "valuesReadBytes": 14831
+  },
+  "rareLinear": {
+    "batches": 1,
+    "bodyRowsRead": 4096,
+    "elapsedUs": 40263,
+    "hits": 1,
+    "lookups": 8194,
+    "valuesReadBytes": 2426964
+  },
+  "scope": "Optimized native Rust with an instrumented memory map. Sizes exclude transaction envelopes, signatures, history outside service state and database overhead.",
+  "target": "aarch64-macos"
+}

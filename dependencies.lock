@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "interfaces": {
+    "accounts": {
+      "sha256": "fb6792a9f45e35316fc6e475f5d70a78b3ecbc6d8305abb24d1e0a62a51f0f97",
+      "methods": [
+        "getAccount"
+      ]
+    },
+    "http": {
+      "sha256": "cd1ecacc39fcc05c427144814de9494187b669e814014734a751d95f8cdd4b7e",
+      "methods": [
+        "rootHost"
+      ]
+    },
+    "transact": {
+      "sha256": "c35085e6ee7d83fd679c0aa114600167b65e1fe4f83f2f93b755e7e1987a9747",
+      "methods": [
+        "currentBlock"
+      ]
+    }
+  },
+  "libraries": {}
+}

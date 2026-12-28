@@ -1,0 +1,16 @@
+[package]
+name = "r-wiki"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wiki = { path = "../wiki" }
+psio = "*"
+psibase = "*"
+psibase_service = "*"
+psibase_user_workspace_hack = "*"

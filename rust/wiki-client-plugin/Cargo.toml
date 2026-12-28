@@ -1,0 +1,17 @@
+[package]
+name = "wiki-client-plugin"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+psibase_client_plugin = "*"
+psio = "*"
+psibase = "*"
+event_wire = "*"
+wiki-command = { path = "../wiki-command" }
+sha2 = "*"
