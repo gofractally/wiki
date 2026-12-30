@@ -16,7 +16,7 @@ pub struct Usage {
 psibase_client_plugin::interface! {
     pub trait Api = "ipfs.apps" {
         fn app_request(tier: u8, bytes: u64) -> Usage;
-        fn app_write_into(tx: u64, path: String, bytes: Vec<u8>) -> [u8; 36];
+        fn app_write_into(path: String, bytes: Vec<u8>) -> [u8; 36];
         fn app_read_of(account: String, path: String) -> Option<Vec<u8>>;
         fn app_id_of(account: String, path: String) -> Option<[u8; 36]>;
     }
@@ -87,7 +87,7 @@ pub async fn publish(user: &str, request: &Command, bytes: Vec<u8>) -> Result<ho
     let tx = host::open_transaction().await?;
     let staged = async {
         if !duplicate {
-            let id = files().app_write_into(tx.handle(), key, bytes).await?;
+            let id = files().app_write_into(key, bytes).await?;
             if id.as_slice() != cid {
                 return Err(Error::new("Files returned a different content identifier."));
             }
