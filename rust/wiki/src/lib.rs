@@ -108,8 +108,11 @@ pub mod service {
         let Some(sender) = crate::principal(get_sender()) else {
             abort_message("Sign in to make changes");
         };
-        let now =
-            seconds_of(services::transact::Wrapper::call().currentBlock().time).ticks() as u32;
+        // Only the block time is needed. Leave producer claims in the host buffer.
+        let act = services::transact::Wrapper::pack_from(get_service()).currentBlock();
+        let header = call_or_abort(act.sender, act.service, act.method, &act.rawData, 0);
+        let time = psio::PsszView::<BlockHeader>::trusted(&header).time();
+        let now = u32::from_le_bytes(time.bytes().try_into().unwrap());
         let db = Db::open(KvMode::ReadWrite);
         let change = match write::execute(&db, &sender, now, request) {
             Ok(change) => change,
