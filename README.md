@@ -46,7 +46,7 @@ A space supports 128 members. Each page supports 48 KiB of UTF-8 Markdown, 64 at
 
 The source has no frontend install or build hook. PsiDE supplies the locked Rust libraries and SDK. Fonts, icons and the Markdown lexer are vendored with licenses. The release ZIP includes a complete `source/` tree. Use **Verify release** in PsiDE to compare a release with a clean rebuild.
 
-Use the [PsiSDK preview](https://github.com/gofractally/psisdk/releases/tag/v0.2.0-preview) with the units profile matching `pside.lock`. Run these commands from the project root with a fresh output directory outside it.
+Use the [PsiSDK preview](https://github.com/gofractally/psisdk/releases/tag/v0.3.0-preview) with the units profile matching `pside.lock`. Run these commands from the project root with a fresh output directory outside it.
 
 ```sh
 psidk deps check .
