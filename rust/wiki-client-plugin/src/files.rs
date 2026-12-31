@@ -1,7 +1,7 @@
 //! Public images use Files' app folder, keyed by the digest of the original
 //! encoded bytes. The broker supplies the caller, so paths are Wiki-relative.
 //! This is a minimal binding to ipfs.apps in the locked PsiDE Files SDK.
-use psibase_client_plugin::{host, Error, Remote, Result};
+use psibase_client_plugin::{host, method, Error, Remote, Result};
 use psio::{JsonText, PsszPack, PsszUnpack, ToPsszSchema};
 use sha2::{Digest, Sha256};
 use wiki_command::Command;
@@ -93,7 +93,8 @@ pub async fn publish(user: &str, request: &Command, bytes: Vec<u8>) -> Result<ho
             }
         }
         super::same_user(user)?;
-        tx.add("apply", psio::to_pssz(&(request.clone(),))).await?;
+        tx.add(method!("apply"), psio::to_pssz(&(request.clone(),)))
+            .await?;
         super::same_user(user)
     }
     .await;

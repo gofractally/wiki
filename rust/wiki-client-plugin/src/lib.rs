@@ -7,7 +7,7 @@ mod subscriptions;
 mod veil;
 
 use psibase_client_plugin::{
-    self as pcp, badge, card, envelope, host, kind, live::Live, Error, Result,
+    self as pcp, badge, card, envelope, host, kind, live::Live, method, Error, Result,
 };
 use psio::graphql::prepared::{self, Answer, Values};
 use wiki_command::Command;
@@ -245,7 +245,7 @@ async fn submit(request: Command, file: Vec<u8>, draft: Option<String>) -> Resul
             return Err(Error::new("Unexpected file bytes."));
         }
         let mut tx = host::transaction();
-        tx.add("apply", psio::to_pssz(&(request,)));
+        tx.add(method!("apply"), psio::to_pssz(&(request,)));
         tx.submit().await?
     };
     same_user(&user)?;
@@ -262,7 +262,7 @@ async fn submit(request: Command, file: Vec<u8>, draft: Option<String>) -> Resul
 mod civility;
 
 psibase_client_plugin::export! {
-    contract: 2,
+    contract: 4,
     interfaces: [interface::api::Tag, interface::events::api::Tag, civility::api::Tag, civility::events::api::Tag],
     tables: [],
     dispatch: |m: psibase_client_plugin::Incoming| async move {
