@@ -41,10 +41,7 @@ pub fn principal(account: psibase::AccountNumber) -> Option<String> {
     if !account.is_hashed() {
         return Some(account.to_string());
     }
-    psibase::services::accounts::Wrapper::call()
-        .getAccount(account)
-        .map(|a| a.display_name())
-        .filter(|name| !name.is_empty())
+    psibase::services::accounts::numbered_name(account).filter(|name| !name.is_empty())
 }
 
 impl Store for Db {
@@ -62,10 +59,10 @@ impl Store for Db {
         if account.value == 0 {
             return None;
         }
-        let row = psibase::services::accounts::Wrapper::call().getAccount(account)?;
         let registered = if account.is_hashed() {
-            row.display_name()
+            psibase::services::accounts::numbered_name(account)?
         } else {
+            psibase::services::accounts::Wrapper::call().getAccount(account)?;
             account.to_string()
         };
         if !registered.is_empty()

@@ -262,7 +262,7 @@ async fn submit(request: Command, file: Vec<u8>, draft: Option<String>) -> Resul
 mod civility;
 
 psibase_client_plugin::export! {
-    contract: 4,
+    contract: 6,
     interfaces: [interface::api::Tag, interface::events::api::Tag, civility::api::Tag, civility::events::api::Tag],
     tables: [],
     dispatch: |m: psibase_client_plugin::Incoming| async move {
